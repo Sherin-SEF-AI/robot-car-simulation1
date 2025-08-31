@@ -1,0 +1,22 @@
+.main-content {
+  flex: 1;
+  overflow: auto;
+  background-color: var(--color-background);
+  transition: margin-left 0.3s ease;
+}
+
+.main-content__inner {
+  padding: var(--spacing-lg);
+  min-height: 100%;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+  
+  .main-content__inner {
+    padding: var(--spacing-md);
+  }
+}

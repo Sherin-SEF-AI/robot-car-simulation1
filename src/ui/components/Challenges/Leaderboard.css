@@ -1,0 +1,352 @@
+.leaderboard {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--background-color);
+  color: var(--text-primary);
+}
+
+.leaderboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.leaderboard__header h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+.leaderboard__controls {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 120px;
+}
+
+.control-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.control-group select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-color);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.control-group select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.leaderboard__challenge-info {
+  background: var(--surface-color);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.leaderboard__challenge-info h3 {
+  margin: 0 0 10px 0;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+}
+
+.leaderboard__challenge-info p {
+  margin: 0 0 15px 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.challenge-meta {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.challenge-type,
+.challenge-difficulty,
+.challenge-time-limit {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.challenge-type {
+  background: var(--accent-color);
+  color: white;
+}
+
+.challenge-difficulty {
+  background: var(--warning-color);
+  color: white;
+}
+
+.challenge-time-limit {
+  background: var(--info-color);
+  color: white;
+}
+
+.leaderboard__content {
+  background: var(--surface-color);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.leaderboard__table {
+  width: 100%;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 120px 100px 120px;
+  gap: 15px;
+  padding: 20px;
+  background: var(--background-color);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table-body {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 120px 100px 120px;
+  gap: 15px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s;
+  align-items: center;
+}
+
+.table-row:hover {
+  background: var(--background-color);
+}
+
+.table-row.rank-gold {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+  border-left: 4px solid #FFD700;
+}
+
+.table-row.rank-silver {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent);
+  border-left: 4px solid #C0C0C0;
+}
+
+.table-row.rank-bronze {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent);
+  border-left: 4px solid #CD7F32;
+}
+
+.col-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rank-icon {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.col-player {
+  display: flex;
+  align-items: center;
+}
+
+.player-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.col-score,
+.col-time,
+.col-attempts,
+.col-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.score-value {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.time-value {
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+}
+
+.attempts-value {
+  color: var(--text-secondary);
+}
+
+.date-value {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.leaderboard__empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.leaderboard__empty h3 {
+  margin: 0 0 15px 0;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+
+.leaderboard__empty p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.leaderboard__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  background: var(--surface-color);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: var(--background-color);
+  border-radius: 8px;
+}
+
+.stat-label {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .table-header,
+  .table-row {
+    grid-template-columns: 60px 1fr 100px 100px 80px 100px;
+    gap: 10px;
+    padding: 15px;
+  }
+  
+  .table-header {
+    font-size: 0.8rem;
+  }
+  
+  .leaderboard__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .leaderboard {
+    padding: 15px;
+  }
+  
+  .leaderboard__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .leaderboard__controls {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .control-group {
+    min-width: auto;
+  }
+  
+  .table-header {
+    display: none;
+  }
+  
+  .table-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: var(--background-color);
+  }
+  
+  .table-row:hover {
+    background: var(--surface-color);
+  }
+  
+  .col-rank,
+  .col-player,
+  .col-score,
+  .col-time,
+  .col-attempts,
+  .col-date {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .col-rank::before { content: "Rank: "; }
+  .col-player::before { content: "Player: "; }
+  .col-score::before { content: "Score: "; }
+  .col-time::before { content: "Time: "; }
+  .col-attempts::before { content: "Attempts: "; }
+  .col-date::before { content: "Date: "; }
+  
+  .col-rank::before,
+  .col-player::before,
+  .col-score::before,
+  .col-time::before,
+  .col-attempts::before,
+  .col-date::before {
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  
+  .leaderboard__stats {
+    grid-template-columns: 1fr;
+  }
+}

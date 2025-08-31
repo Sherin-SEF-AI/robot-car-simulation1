@@ -1,0 +1,225 @@
+.weather-controls {
+  background: var(--surface-color, #ffffff);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.weather-controls__header {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  padding-bottom: 8px;
+}
+
+.weather-controls__header h3 {
+  margin: 0;
+  color: var(--text-primary, #333333);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.weather-controls__section {
+  margin-bottom: 20px;
+}
+
+.weather-controls__section:last-child {
+  margin-bottom: 0;
+}
+
+.weather-controls__section h4 {
+  margin: 0 0 12px 0;
+  color: var(--text-secondary, #666666);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.weather-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.weather-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  border: 2px solid var(--border-color, #e0e0e0);
+  border-radius: 8px;
+  background: var(--surface-color, #ffffff);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 70px;
+}
+
+.weather-option:hover {
+  border-color: var(--primary-color, #007bff);
+  background: var(--primary-light, #f0f8ff);
+}
+
+.weather-option.active {
+  border-color: var(--primary-color, #007bff);
+  background: var(--primary-color, #007bff);
+  color: white;
+}
+
+.weather-option__icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.weather-option__label {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.control-group label {
+  flex: 0 0 120px;
+  font-size: 14px;
+  color: var(--text-primary, #333333);
+  font-weight: 500;
+}
+
+.control-group input[type="range"] {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-color, #e0e0e0);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color, #007bff);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.control-group input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color, #007bff);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.control-group input[type="range"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-color, #007bff);
+}
+
+.control-value {
+  flex: 0 0 60px;
+  text-align: right;
+  font-size: 14px;
+  color: var(--text-secondary, #666666);
+  font-weight: 500;
+}
+
+.weather-controls__info {
+  background: var(--background-light, #f8f9fa);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+.weather-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.weather-info__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.weather-info__item .label {
+  color: var(--text-secondary, #666666);
+  font-weight: 500;
+}
+
+.weather-info__item .value {
+  color: var(--text-primary, #333333);
+  font-weight: 600;
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  .weather-controls {
+    --surface-color: #2d3748;
+    --border-color: #4a5568;
+    --text-primary: #f7fafc;
+    --text-secondary: #a0aec0;
+    --primary-color: #4299e1;
+    --primary-light: #2d3748;
+    --background-light: #1a202c;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .weather-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .weather-option {
+    min-height: 60px;
+    padding: 8px 4px;
+  }
+  
+  .weather-option__icon {
+    font-size: 20px;
+  }
+  
+  .weather-option__label {
+    font-size: 11px;
+  }
+  
+  .control-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  
+  .control-group label {
+    flex: none;
+  }
+  
+  .control-value {
+    text-align: left;
+  }
+  
+  .weather-info {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,205 @@
+.alternative-input-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 300px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.alternative-input-panel h3 {
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.input-method {
+  margin-bottom: 1.5rem;
+}
+
+.input-method h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.voice-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.voice-button {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent-color);
+  background: transparent;
+  color: var(--accent-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.voice-button:hover,
+.voice-button:focus {
+  background: var(--accent-color);
+  color: var(--bg-primary);
+}
+
+.voice-button.listening {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+.listening-indicator {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.switch-controls p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.switch-indicators {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.dwell-progress {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.dwell-bar {
+  height: 100%;
+  background: var(--accent-color);
+  transition: width 0.1s linear;
+}
+
+.help-text {
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.keyboard-shortcuts {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.keyboard-shortcuts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+}
+
+.keyboard-shortcuts li {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.keyboard-shortcuts kbd {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--text-primary);
+}
+
+/* Switch highlighting */
+.switch-highlighted {
+  outline: 3px solid var(--accent-color) !important;
+  outline-offset: 2px !important;
+  background: rgba(var(--accent-color-rgb), 0.1) !important;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* High contrast mode */
+.high-contrast .alternative-input-panel {
+  background: #000;
+  border-color: #fff;
+  color: #fff;
+}
+
+.high-contrast .voice-button {
+  border-color: #fff;
+  color: #fff;
+}
+
+.high-contrast .voice-button:hover,
+.high-contrast .voice-button:focus {
+  background: #fff;
+  color: #000;
+}
+
+.high-contrast .voice-button.listening {
+  background: #ff0000;
+  border-color: #ff0000;
+}
+
+.high-contrast .listening-indicator {
+  background: #333;
+  color: #ccc;
+}
+
+.high-contrast .keyboard-shortcuts kbd {
+  background: #333;
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Font size adjustments */
+[data-font-size="large"] .alternative-input-panel {
+  font-size: 1.125rem;
+}
+
+[data-font-size="extra-large"] .alternative-input-panel {
+  font-size: 1.25rem;
+}
+
+/* Reduced motion */
+.reduced-motion .voice-button {
+  transition: none;
+}
+
+.reduced-motion .voice-button.listening {
+  animation: none;
+}
+
+.reduced-motion .dwell-bar {
+  transition: none;
+}

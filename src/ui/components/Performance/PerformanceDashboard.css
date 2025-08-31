@@ -1,0 +1,303 @@
+.performance-dashboard {
+  position: fixed;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: white;
+  min-width: 120px;
+  transition: all 0.3s ease;
+}
+
+.performance-dashboard.top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.performance-dashboard.top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.performance-dashboard.bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.performance-dashboard.bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.performance-dashboard.expanded {
+  min-width: 300px;
+}
+
+.performance-dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.performance-dashboard__header:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.performance-dashboard__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fps-indicator {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.frame-time {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.expand-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.expand-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.performance-dashboard__content {
+  padding: 12px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.metric-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.metric-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+}
+
+.metric-value {
+  color: white;
+  font-weight: bold;
+  text-align: right;
+}
+
+.metric-value small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 10px;
+  margin-left: 4px;
+}
+
+.lod-stats {
+  margin-bottom: 15px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lod-stats h4 {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.lod-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lod-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lod-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+.lod-value {
+  color: white;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.lod-distribution {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+}
+
+.lod-distribution .lod-label {
+  color: rgba(255, 255, 255, 0.7);
+  margin-right: 4px;
+}
+
+.lod-level {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: white;
+  font-size: 10px;
+}
+
+.performance-dashboard__controls {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 8px;
+}
+
+.graph-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+
+.graph-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.graph-toggle.active {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.performance-graph {
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.graph-canvas {
+  display: block;
+  width: 100%;
+  height: 120px;
+}
+
+.performance-grade {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.grade-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+}
+
+.grade-value {
+  font-weight: bold;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.grade-value.grade-excellent {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.grade-value.grade-good {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.grade-value.grade-fair {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.grade-value.grade-poor {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .performance-dashboard {
+    font-size: 11px;
+    min-width: 100px;
+  }
+  
+  .performance-dashboard.expanded {
+    min-width: 280px;
+  }
+  
+  .performance-dashboard.top-left,
+  .performance-dashboard.top-right {
+    top: 10px;
+  }
+  
+  .performance-dashboard.top-left,
+  .performance-dashboard.bottom-left {
+    left: 10px;
+  }
+  
+  .performance-dashboard.top-right,
+  .performance-dashboard.bottom-right {
+    right: 10px;
+  }
+  
+  .performance-dashboard.bottom-left,
+  .performance-dashboard.bottom-right {
+    bottom: 10px;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  
+  .lod-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

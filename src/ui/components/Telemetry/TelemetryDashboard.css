@@ -1,0 +1,431 @@
+.telemetry-dashboard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.telemetry-dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.telemetry-dashboard__header h2 {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.telemetry-dashboard__tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.telemetry-dashboard__tab {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.telemetry-dashboard__tab:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
+.telemetry-dashboard__tab.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.telemetry-dashboard__content {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* Live Data Tab */
+.telemetry-dashboard__live {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.telemetry-dashboard__recording-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.recording-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recording-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #666;
+  transition: background-color 0.3s ease;
+}
+
+.recording-indicator.recording {
+  background: #ff4444;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.recording-text {
+  font-weight: 500;
+}
+
+.recording-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.telemetry-dashboard__live-data {
+  flex: 1;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.telemetry-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.telemetry-card h3 {
+  margin: 0 0 1rem 0;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0;
+  font-family: 'Courier New', monospace;
+}
+
+.telemetry-row span:first-child {
+  color: var(--color-text-secondary);
+}
+
+.telemetry-row span:last-child {
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+.telemetry-row .warning {
+  color: var(--color-warning);
+}
+
+/* Recordings Tab */
+.telemetry-dashboard__recordings {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.recordings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recordings-header h3 {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.no-recordings {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.recordings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recording-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.recording-item:hover {
+  border-color: var(--color-primary);
+  background: rgba(var(--color-primary-rgb), 0.05);
+}
+
+.recording-item.selected {
+  border-color: var(--color-primary);
+  background: rgba(var(--color-primary-rgb), 0.1);
+}
+
+.recording-info {
+  flex: 1;
+}
+
+.recording-info h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--color-text);
+}
+
+.recording-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.recording-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+}
+
+.recording-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Charts Tab */
+.telemetry-dashboard__charts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.charts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.charts-header h3 {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.chart-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chart-container {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.performance-chart {
+  border-radius: 4px;
+  background: #1a1a1a;
+}
+
+.no-chart-data {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+/* Button Styles */
+.btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.btn:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary);
+  opacity: 0.9;
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: white;
+  border-color: var(--color-secondary);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary);
+  opacity: 0.9;
+}
+
+.btn--danger {
+  background: var(--color-error);
+  color: white;
+  border-color: var(--color-error);
+}
+
+.btn--danger:hover {
+  background: var(--color-error);
+  opacity: 0.9;
+}
+
+.btn--small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .telemetry-dashboard__header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .telemetry-dashboard__tabs {
+    justify-content: center;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .telemetry-dashboard__recording-controls {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .recording-status {
+    justify-content: center;
+  }
+
+  .recording-buttons {
+    justify-content: center;
+  }
+
+  .recording-item {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .recording-actions {
+    justify-content: center;
+  }
+
+  .charts-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .chart-controls {
+    justify-content: center;
+  }
+
+  .performance-chart {
+    width: 100%;
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .telemetry-dashboard__content {
+    padding: 0.5rem;
+  }
+
+  .telemetry-card {
+    padding: 0.75rem;
+  }
+
+  .recording-details,
+  .recording-metadata {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .recording-actions {
+    flex-direction: column;
+  }
+}
